@@ -1,0 +1,7 @@
+coverage-html/
+jslength
+jslength_test
+*.gcda
+*.gcno
+*.data
+coverage.txt
