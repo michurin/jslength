@@ -1,4 +1,4 @@
-.PHONY: test report
+.PHONY: test report clean
 
 jslength: main.c Makefile
 	gcc -std=c23 -O2 -Wall -Wextra -Wpedantic -DNDEBUG -o $@ $<
@@ -17,3 +17,8 @@ coverage-html/index.html: coverage.txt
 
 report: coverage-html/index.html
 test: coverage.txt
+clean:
+	rm -f coverage.txt
+	rm -f jslength
+	rm -f jslength_test jslength_test-main.gcda jslength_test-main.gcno
+	rm -f testdiff.data testexpected.data testoutput.data
