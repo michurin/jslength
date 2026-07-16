@@ -51,3 +51,10 @@ make
 ```sh
 make test
 ```
+
+You can also check HTML code coverage report and clean up sources:
+
+```sh
+make report
+make clean
+```
