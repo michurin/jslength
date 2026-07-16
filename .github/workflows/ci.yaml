@@ -1,0 +1,33 @@
+---
+name: build # this string appears on badge
+on:
+  - push
+  - pull_request
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    name: "Build and test"
+    steps:
+      - uses: actions/checkout@v6
+      - run: |
+        echo "::group::Install lcov"
+        sudo apt-get update
+        sudo apt-get install -y lcov
+        echo '::endgroup::'
+        echo "::group::System summary"
+        make --version
+        gcc --version
+        lcov --version
+        echo '::endgroup::'
+        echo "::group::Build"
+        make
+        echo '::endgroup::'
+        echo "::group::Tests and code coverage"
+        make test
+        echo '::endgroup::'
+      - uses: codecov/codecov-action@v6
+        with:
+          files: ./coverage.txt
+          verbose: true
+          token: ${{ secrets.CODECOV_TOKEN }} # required
