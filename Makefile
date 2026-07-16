@@ -1,7 +1,8 @@
 .PHONY: test report clean
 
 jslength: main.c Makefile
-	gcc -std=c23 -O2 -Wall -Wextra -Wpedantic -DNDEBUG -o $@ $<
+	# use the final -std=c23 flag with GCC 14 or later
+	gcc -std=c2x -O2 -Wall -Wextra -Wpedantic -DNDEBUG -o $@ $<
 jslength_test: main.c Makefile
 	gcc --coverage -O0 -g -o $@ $<
 testoutput.data: jslength_test Makefile
