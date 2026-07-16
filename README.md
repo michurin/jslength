@@ -1,5 +1,7 @@
 # jslength
 
+[![codecov](https://codecov.io/gh/michurin/jslength/graph/badge.svg?token=DESOQX4KQ7)](https://codecov.io/gh/michurin/jslength)
+
 A tiny command-line utility that reports the length of a string exactly like JavaScript does.
 
 Unlike tools that count Unicode code points or grapheme clusters,
