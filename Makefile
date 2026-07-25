@@ -1,4 +1,7 @@
-.PHONY: test report clean
+.PHONY: test report clean install
+
+PREFIX ?= /usr/local
+BIN ?= /bin
 
 jslength: main.c Makefile
 	# use the final -std=c23 flag with GCC 14 or later
@@ -18,6 +21,11 @@ coverage-html/index.html: coverage.txt
 
 report: coverage-html/index.html
 test: coverage.txt
+install: jslength
+	# Tips:
+	# make -n install PREFIX=/opt
+	# sudo make install BIN=/sbin
+	install -Dm755 jslength $(PREFIX)$(BIN)/jslength
 clean:
 	rm -f coverage.txt
 	rm -f jslength
