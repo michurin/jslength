@@ -40,13 +40,26 @@ $ jslength "Hello" "😀" "🇨🇾"
 This tool is useful when you need to reproduce JavaScript's behavior outside of a JavaScript runtime.
 Useful for testing, mocking, automation, and similar tasks.
 
-**Build:**
+## Build
 
 ```sh
 make
 ```
 
-**Run tests** (for contributors):
+## Install
+
+```sh
+sudo make install
+```
+
+Customization:
+
+```sh
+sudo make install PREFIX=/opt
+sudo make install BIN=/sbin
+```
+
+## Run tests and development
 
 ```sh
 make test
@@ -58,3 +71,11 @@ You can also check HTML code coverage report and clean up sources:
 make report
 make clean
 ```
+
+## Known issues
+
+`jslength` assumes that its input is valid UTF-8. The implementation does not validate UTF-8 input.
+
+If the input contains invalid UTF-8 sequences, the result is undefined and may not correspond to JavaScript's `String.prototype.length`.
+
+In other words, `jslength` expects valid UTF-8 input and does not attempt to detect or recover from malformed encoding.
